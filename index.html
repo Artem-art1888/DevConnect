@@ -254,6 +254,54 @@ footer .logo{justify-content:center;margin-bottom:16px;color:var(--text-main)}
 .back-top:hover{background:var(--gradient);border-color:transparent;transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,229,255,.4)}
 @media(max-width:600px){.back-top{right:16px;bottom:84px}}
 
+/* QR-код справа */
+.qr-fixed{
+  position:fixed;
+  right:22px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:140;
+  background:rgba(18,20,28,.92);
+  border:1px solid var(--border-color);
+  border-radius:18px;
+  padding:12px;
+  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 24px rgba(0,229,255,.12);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.qr-fixed:hover{
+  transform:translateY(-50%) scale(1.05);
+  border-color:rgba(0,229,255,.45);
+  box-shadow:0 16px 40px rgba(0,0,0,.65),0 0 30px rgba(0,229,255,.25);
+}
+.qr-fixed img{
+  display:block;
+  width:132px;
+  height:132px;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
+  border-radius:10px;
+  background:#fff;
+  padding:6px;
+}
+.qr-fixed .qr-label{
+  font-size:11px;
+  font-weight:600;
+  color:var(--text-muted);
+  text-align:center;
+  line-height:1.3;
+  letter-spacing:.2px;
+}
+.qr-fixed .qr-label b{color:#fff;font-weight:700}
+@media(max-width:900px){
+  .qr-fixed{display:none}
+}
+
 .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -274,6 +322,12 @@ footer .logo{justify-content:center;margin-bottom:16px;color:var(--text-main)}
 <div class="bg-blobs"><span></span><span></span><span></span></div>
 <div class="bg-grid"></div>
 <div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- QR-код справа (корневая папка: 1.png) -->
+<div class="qr-fixed" aria-label="QR-код приложения DevConnect">
+  <img src="1.png" alt="QR-код DevConnect" loading="lazy">
+  <div class="qr-label"><b>Отсканируй</b><br>QR-код</div>
+</div>
 
 <header class="container" id="header">
   <div class="logo">
